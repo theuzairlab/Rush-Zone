@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Michroma&display=swap");
+@import "tailwindcss";
+
+/* ===================================================
+   Rush Zone — Global Design Tokens & Brand System
+   Tailwind handles utilities; this file owns branding.
+   =================================================== */
+
+:root {
+  /* Brand */
+  --spark: #ff6b2c;
+  --spark-hover: #ff7e42;
+  --spark-soft: rgba(255, 107, 44, 0.12);
+  --spark-gradient: linear-gradient(135deg, #ff6b2c, #ff8a00);
+
+  /* Surfaces — admin dark theme default */
+  --bg: #0c0e14;
+  --bg-card: #131722;
+  --bg-inset: #191e2c;
+  --bg-glass: rgba(20, 23, 34, 0.7);
+  --bg-active: rgba(255, 255, 255, 0.05);
+
+  /* Marketing light surfaces */
+  --bg-light: #f8f8f6;
+  --bg-card-light: #ffffff;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-s: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text: #f3f4f6;
+  --text-2: #9ca3af;
+  --text-3: #6b7280;
+  --text-inv: #ffffff;
+
+  /* Semantic */
+  --green: #2ecc71;
+  --red: #e74c3c;
+  --yellow: #f39c12;
+  --blue: #3498db;
+  --purple: #8a2be2;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", var(--font-sans);
+  --font-brand: "Michroma", var(--font-sans);
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --topbar-height: 64px;
+  --radius-md: 12px;
+}
+
+@theme inline {
+  --color-spark: var(--spark);
+  --color-spark-hover: var(--spark-hover);
+  --color-surface: var(--bg);
+  --color-surface-card: var(--bg-card);
+  --color-surface-inset: var(--bg-inset);
+  --color-border: var(--border);
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-2);
+  --color-text-muted: var(--text-3);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Marketing (light) theme scope ---- */
+.theme-marketing {
+  --bg: var(--bg-light);
+  --bg-card: var(--bg-card-light);
+  --bg-inset: #f0efeb;
+  --bg-active: rgba(0, 0, 0, 0.03);
+  --border: rgba(0, 0, 0, 0.06);
+  --border-s: rgba(0, 0, 0, 0.1);
+  --text: #1c1c1e;
+  --text-2: #55555e;
+  --text-3: #8e8e96;
+  background-color: var(--bg-light);
+  color: var(--text);
+}
+
+/* ---- Admin layout primitives ---- */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.admin-topbar {
+  height: var(--topbar-height);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.admin-page-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* ---- Shared UI primitives ---- */
+.rz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Legacy alias used by migrated admin components */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  background: var(--spark-gradient);
+  color: var(--text-inv);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 44, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--spark-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 107, 44, 0.3);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background: var(--bg-active);
+  color: var(--text);
+}
+
+.nav-link.active {
+  background: var(--spark-soft);
+  color: var(--spark);
+  border-right: 3px solid var(--spark);
+  font-weight: 600;
+}
+
+/* Spark text gradient utility */
+.text-spark-gradient {
+  background: var(--spark-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

@@ -1,0 +1,28 @@
+# Rush Zone — monorepo ignore
+
+# Dependencies & builds
+node_modules/
+dist/
+.next/
+.expo/
+web-build/
+coverage/
+*.tsbuildinfo
+
+# Env & secrets (keep examples)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.sw?
+
+# Test / local artifacts
+test-results/
+playwright-report/
